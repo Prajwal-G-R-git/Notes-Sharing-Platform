@@ -9,7 +9,14 @@ class Config:
     # Replace with a strong random value in production or set SECRET_KEY env var.
     SECRET_KEY = os.environ.get("SECRET_KEY", "notenest-dev-secret-key-change-in-production")
 
-    # MySQL Database Configuration
+    # Database Engine: "sqlite" (built-in, zero setup) or "mysql" (external MySQL server)
+    DB_BACKEND = os.environ.get("DB_BACKEND", "sqlite").lower()
+
+    # Built-in SQLite Database Path (used when DB_BACKEND == "sqlite")
+    BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+    SQLITE_DB_PATH = os.environ.get("SQLITE_DB_PATH", os.path.join(BASE_DIR, "notes_sharing.db"))
+
+    # MySQL Database Configuration (used when DB_BACKEND == "mysql")
     # Update these values to match your local MySQL server credentials,
     # or set them via environment variables.
     MYSQL_HOST = os.environ.get("MYSQL_HOST", "localhost")
@@ -19,7 +26,6 @@ class Config:
     MYSQL_DATABASE = os.environ.get("MYSQL_DATABASE", "notes_sharing_db")
 
     # File Upload Settings
-    BASE_DIR = os.path.abspath(os.path.dirname(__file__))
     UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploads")
     MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16 MB max upload size
     ALLOWED_EXTENSIONS = {"pdf"}

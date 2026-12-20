@@ -140,23 +140,26 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### Step 4: Set Up MySQL Database
+### Step 4: Database Setup (Zero-Setup SQLite by Default, or Optional MySQL)
+
+**Option A — Built-in SQLite (Default, No External Software Needed):**
+NoteNest uses Python's built-in `sqlite3` by default (`DB_BACKEND = "sqlite"` in `config.py`). When you run the app, it automatically creates `notes_sharing.db` with the `users` and `notes` tables and foreign keys—no MySQL installation required.
+
+**Option B — External MySQL Server (Optional):**
 1. Start your MySQL Server (e.g., MySQL Workbench, XAMPP, or system MySQL service).
 2. Run `schema.sql` using MySQL CLI or MySQL Workbench:
    ```bash
    mysql -u root -p < schema.sql
    ```
-   This creates the `notes_sharing_db` database, both tables (`users`, `notes`), indexes, and sample records.
+3. Set `DB_BACKEND=mysql` and your MySQL credentials in `config.py` or environment variables:
+   ```powershell
+   $env:DB_BACKEND = "mysql"
+   $env:MYSQL_USER = "root"
+   $env:MYSQL_PASSWORD = "your_mysql_password"
+   $env:MYSQL_DATABASE = "notes_sharing_db"
+   ```
 
-### Step 5: Configure Database Credentials
-Open `config.py` and update `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_HOST`, or set environment variables:
-```powershell
-$env:MYSQL_USER = "root"
-$env:MYSQL_PASSWORD = "your_mysql_password"
-$env:MYSQL_DATABASE = "notes_sharing_db"
-```
-
-### Step 6: Run the Application
+### Step 5: Run the Application
 ```bash
 python app.py
 ```

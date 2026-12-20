@@ -4,5 +4,6 @@ __pycache__/
 *$py.class
 .env
 .DS_Store
+notes_sharing.db
 uploads/*
 !uploads/.gitkeep
