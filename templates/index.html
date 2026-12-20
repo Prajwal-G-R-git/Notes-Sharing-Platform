@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}NoteNest — Your Knowledge. Shared Together.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="nn-hero text-center">
+  <div class="container">
+    <div class="nn-hero-badge">
+      <i class="bi bi-stars"></i>
+      <span>Academic Notes Sharing Platform</span>
+    </div>
+    <h1 class="nn-hero-title">Your Knowledge. Shared Together.</h1>
+    <p class="nn-hero-subtitle">
+      Discover, upload, and share academic notes with students. Make learning easier, one note at a time.
+    </p>
+    <div class="d-flex justify-content-center flex-wrap gap-3">
+      <a href="{{ url_for('browse') }}" class="btn btn-nn-primary px-4 py-2">
+        <i class="bi bi-compass me-2"></i>Explore Notes
+      </a>
+      <a href="{{ url_for('upload') if current_user_id else url_for('register') }}" class="btn btn-nn-outline px-4 py-2">
+        <i class="bi bi-cloud-arrow-up me-2"></i>Start Sharing
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 my-3">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold fs-3 mb-2" style="letter-spacing: -0.02em;">Built for focused student collaboration</h2>
+      <p class="text-secondary mb-0">Everything you need to organize and share semester notes effortlessly.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="nn-card nn-card-hover p-4 h-100">
+          <div class="nn-stat-icon mb-3">
+            <i class="bi bi-cloud-arrow-up"></i>
+          </div>
+          <h3 class="h5 fw-semibold mb-2">Easy Note Sharing</h3>
+          <p class="text-secondary mb-0 small">
+            Upload your PDF lecture notes, lab manuals, and study guides in seconds with subject and semester tags.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="nn-card nn-card-hover p-4 h-100">
+          <div class="nn-stat-icon success mb-3">
+            <i class="bi bi-file-earmark-arrow-down"></i>
+          </div>
+          <h3 class="h5 fw-semibold mb-2">Quick Downloads</h3>
+          <p class="text-secondary mb-0 small">
+            Access clean, well-organized PDF notes anytime before exams with instant one-click downloads.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="nn-card nn-card-hover p-4 h-100">
+          <div class="nn-stat-icon mb-3">
+            <i class="bi bi-search"></i>
+          </div>
+          <h3 class="h5 fw-semibold mb-2">Smart Search</h3>
+          <p class="text-secondary mb-0 small">
+            Find exact study materials in seconds using keyword search alongside subject and semester filters.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

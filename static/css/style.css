@@ -1,0 +1,447 @@
+/* ============================================================
+   NoteNest - Clean SaaS Design System
+   Inspired by Linear, Notion & modern student productivity tools
+   ============================================================ */
+
+:root {
+  --nn-primary: #635bff;
+  --nn-primary-hover: #5249f5;
+  --nn-primary-soft: rgba(99, 91, 255, 0.1);
+  --nn-bg: #f8f9fc;
+  --nn-surface: #ffffff;
+  --nn-text: #202334;
+  --nn-text-secondary: #7b8190;
+  --nn-border: #e8eaf0;
+  --nn-success: #16a36a;
+  --nn-success-soft: rgba(22, 163, 106, 0.1);
+  --nn-danger: #dc2626;
+  --nn-danger-soft: rgba(220, 38, 38, 0.08);
+  --nn-warning: #d97706;
+  --nn-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --nn-shadow-md: 0 4px 16px rgba(16, 24, 40, 0.06);
+  --nn-radius: 12px;
+  --nn-radius-sm: 8px;
+  --nn-sidebar-width: 248px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--nn-bg);
+  color: var(--nn-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ------------------------------------------------------------
+   Navbar (Public / Unauthenticated)
+   ------------------------------------------------------------ */
+.nn-navbar {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--nn-border);
+  padding: 0.75rem 0;
+}
+
+.nn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--nn-text);
+  letter-spacing: -0.02em;
+}
+
+.nn-brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background-color: var(--nn-primary);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+}
+
+.nn-nav-link {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--nn-text-secondary);
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--nn-radius-sm);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nn-nav-link:hover,
+.nn-nav-link.active {
+  color: var(--nn-text);
+  background-color: var(--nn-bg);
+}
+
+/* ------------------------------------------------------------
+   Buttons
+   ------------------------------------------------------------ */
+.btn-nn-primary {
+  background-color: var(--nn-primary);
+  border-color: var(--nn-primary);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.58rem 1.15rem;
+  border-radius: var(--nn-radius-sm);
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-nn-primary:hover,
+.btn-nn-primary:focus {
+  background-color: var(--nn-primary-hover);
+  border-color: var(--nn-primary-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(99, 91, 255, 0.25);
+}
+
+.btn-nn-outline {
+  background-color: var(--nn-surface);
+  border: 1px solid var(--nn-border);
+  color: var(--nn-text);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.58rem 1.15rem;
+  border-radius: var(--nn-radius-sm);
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-nn-outline:hover {
+  background-color: var(--nn-bg);
+  border-color: #d3d7e3;
+  color: var(--nn-text);
+  transform: translateY(-1px);
+}
+
+.btn-nn-danger-soft {
+  background-color: var(--nn-danger-soft);
+  border: 1px solid transparent;
+  color: var(--nn-danger);
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--nn-radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-nn-danger-soft:hover {
+  background-color: var(--nn-danger);
+  color: #ffffff;
+}
+
+/* ------------------------------------------------------------
+   Cards & Surfaces
+   ------------------------------------------------------------ */
+.nn-card {
+  background-color: var(--nn-surface);
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius);
+  box-shadow: var(--nn-shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.nn-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--nn-shadow-md);
+  border-color: #d8dce8;
+}
+
+.nn-stat-card {
+  padding: 1.35rem;
+}
+
+.nn-stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background-color: var(--nn-primary-soft);
+  color: var(--nn-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.nn-stat-icon.success {
+  background-color: var(--nn-success-soft);
+  color: var(--nn-success);
+}
+
+/* ------------------------------------------------------------
+   Sidebar Layout (Authenticated Workspace)
+   ------------------------------------------------------------ */
+.nn-workspace {
+  display: flex;
+  min-height: 100vh;
+}
+
+.nn-sidebar {
+  width: var(--nn-sidebar-width);
+  background-color: var(--nn-surface);
+  border-right: 1px solid var(--nn-border);
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1030;
+}
+
+.nn-sidebar-nav {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.nn-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.62rem 0.85rem;
+  border-radius: var(--nn-radius-sm);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--nn-text-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nn-sidebar-link:hover {
+  background-color: var(--nn-bg);
+  color: var(--nn-text);
+}
+
+.nn-sidebar-link.active {
+  background-color: var(--nn-primary-soft);
+  color: var(--nn-primary);
+  font-weight: 600;
+}
+
+.nn-sidebar-footer {
+  border-top: 1px solid var(--nn-border);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+.nn-main {
+  margin-left: var(--nn-sidebar-width);
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.nn-topbar-mobile {
+  display: none;
+  background-color: var(--nn-surface);
+  border-bottom: 1px solid var(--nn-border);
+  padding: 0.8rem 1rem;
+}
+
+.nn-content {
+  padding: 2rem 2.25rem;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (max-width: 991.98px) {
+  .nn-sidebar {
+    display: none;
+  }
+
+  .nn-main {
+    margin-left: 0;
+  }
+
+  .nn-topbar-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nn-content {
+    padding: 1.25rem 1rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   Landing Page Hero & Features
+   ------------------------------------------------------------ */
+.nn-hero {
+  padding: 5.5rem 0 4.5rem;
+  background-color: var(--nn-surface);
+  border-bottom: 1px solid var(--nn-border);
+}
+
+.nn-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background-color: var(--nn-primary-soft);
+  color: var(--nn-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.nn-hero-title {
+  font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--nn-text);
+  margin-bottom: 1.15rem;
+}
+
+.nn-hero-subtitle {
+  font-size: 1.1rem;
+  color: var(--nn-text-secondary);
+  max-width: 580px;
+  margin: 0 auto 2rem;
+}
+
+/* ------------------------------------------------------------
+   Forms & Inputs
+   ------------------------------------------------------------ */
+.nn-form-control,
+.nn-form-select {
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius-sm);
+  padding: 0.6rem 0.85rem;
+  font-size: 0.94rem;
+  color: var(--nn-text);
+  background-color: var(--nn-surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nn-form-control:focus,
+.nn-form-select:focus {
+  border-color: var(--nn-primary);
+  box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.14);
+  outline: none;
+}
+
+.nn-form-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--nn-text);
+  margin-bottom: 0.4rem;
+}
+
+/* Dropzone for PDF Upload */
+.nn-dropzone {
+  border: 1.5px dashed #cfd4e2;
+  border-radius: var(--nn-radius);
+  background-color: var(--nn-bg);
+  padding: 2rem 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.nn-dropzone:hover,
+.nn-dropzone.dragover {
+  border-color: var(--nn-primary);
+  background-color: var(--nn-primary-soft);
+}
+
+/* ------------------------------------------------------------
+   Note Cards & Badges
+   ------------------------------------------------------------ */
+.nn-pdf-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: rgba(220, 38, 38, 0.08);
+  color: #dc2626;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.nn-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background-color: var(--nn-bg);
+  border: 1px solid var(--nn-border);
+  color: var(--nn-text-secondary);
+}
+
+.nn-chip-primary {
+  background-color: var(--nn-primary-soft);
+  border-color: transparent;
+  color: var(--nn-primary);
+}
+
+/* ------------------------------------------------------------
+   Empty State & Alerts
+   ------------------------------------------------------------ */
+.nn-empty-state {
+  background-color: var(--nn-surface);
+  border: 1px dashed var(--nn-border);
+  border-radius: var(--nn-radius);
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+}
+
+.nn-empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background-color: var(--nn-bg);
+  color: var(--nn-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.nn-alert {
+  border-radius: var(--nn-radius-sm);
+  border: 1px solid var(--nn-border);
+  font-size: 0.92rem;
+  padding: 0.8rem 1rem;
+}
+
+.nn-footer {
+  border-top: 1px solid var(--nn-border);
+  background-color: var(--nn-surface);
+  padding: 1.5rem 0;
+  color: var(--nn-text-secondary);
+  font-size: 0.875rem;
+}

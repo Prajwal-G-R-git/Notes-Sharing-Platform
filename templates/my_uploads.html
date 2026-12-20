@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}My Uploads — NoteNest{% endblock %}
+
+{% block workspace_content %}
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1" style="letter-spacing: -0.02em;">My Uploads</h1>
+    <p class="text-secondary small mb-0">Manage all academic notes you have shared on NoteNest.</p>
+  </div>
+  <a href="{{ url_for('upload') }}" class="btn btn-nn-primary">
+    <i class="bi bi-plus-lg me-1"></i> Upload New Note
+  </a>
+</div>
+
+{% if notes %}
+  <div class="row g-4">
+    {% for note in notes %}
+      <div class="col-md-6 col-xl-4">
+        <div class="nn-card nn-card-hover p-4 h-100 d-flex flex-column">
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <div class="nn-pdf-badge">
+              <i class="bi bi-file-earmark-pdf-fill"></i>
+            </div>
+            <div class="min-w-0 flex-grow-1">
+              <h2 class="h6 fw-bold mb-1 text-dark">{{ note.title }}</h2>
+              <div class="d-flex flex-wrap gap-1 mt-2">
+                <span class="nn-chip nn-chip-primary">{{ note.subject }}</span>
+                <span class="nn-chip">{{ note.semester }}</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-secondary small flex-grow-1 mb-3">
+            {{ note.description if note.description else 'No description provided.' }}
+          </p>
+
+          <div class="small text-secondary mb-3">
+            <i class="bi bi-calendar3 me-1"></i>
+            Uploaded {{ note.uploaded_at.strftime('%b %d, %Y') if note.uploaded_at else '' }}
+          </div>
+
+          <div class="border-top pt-3 d-flex align-items-center justify-content-between gap-2">
+            <a href="{{ url_for('download', note_id=note.id) }}" class="btn btn-nn-outline btn-sm flex-grow-1">
+              <i class="bi bi-download me-1"></i> Download
+            </a>
+            <button
+              type="button"
+              class="btn btn-nn-danger-soft btn-sm"
+              data-bs-toggle="modal"
+              data-bs-target="#deleteConfirmModal"
+              data-delete-url="{{ url_for('delete_note', note_id=note.id) }}"
+              data-note-title="{{ note.title }}"
+            >
+              <i class="bi bi-trash3 me-1"></i> Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="nn-empty-state">
+    <div class="nn-empty-icon">
+      <i class="bi bi-folder2-open"></i>
+    </div>
+    <h2 class="h5 fw-bold mb-1">You haven't uploaded any notes yet</h2>
+    <p class="text-secondary small mb-3">
+      Share your first PDF study guide so other students can benefit from your notes.
+    </p>
+    <a href="{{ url_for('upload') }}" class="btn btn-nn-primary btn-sm">
+      <i class="bi bi-cloud-arrow-up me-1"></i> Upload Your First Note
+    </a>
+  </div>
+{% endif %}
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteConfirmModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow" style="border-radius: var(--nn-radius);">
+      <div class="modal-header border-bottom">
+        <h5 class="modal-title h6 fw-bold" id="deleteConfirmModalLabel">Delete Note</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-1">Are you sure you want to permanently delete:</p>
+        <p class="fw-semibold text-dark mb-2" id="deleteNoteTitle"></p>
+        <p class="small text-secondary mb-0">
+          This will remove both the database record and the PDF file from storage. This action cannot be undone.
+        </p>
+      </div>
+      <div class="modal-footer border-top">
+        <button type="button" class="btn btn-nn-outline btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <form id="deleteConfirmForm" method="POST" action="">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-danger btn-sm px-3">Delete Permanently</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

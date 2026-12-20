@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Notes — NoteNest{% endblock %}
+
+{% macro browse_body() %}
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1" style="letter-spacing: -0.02em;">Browse Notes</h1>
+    <p class="text-secondary small mb-0">
+      Search and download peer-shared academic PDFs across subjects and semesters.
+    </p>
+  </div>
+  {% if current_user_id %}
+    <a href="{{ url_for('upload') }}" class="btn btn-nn-primary">
+      <i class="bi bi-cloud-arrow-up me-1"></i> Upload Note
+    </a>
+  {% endif %}
+</div>
+
+<!-- Search & Filter Bar -->
+<div class="nn-card p-3 p-sm-4 mb-4">
+  <form action="{{ url_for('browse') }}" method="GET" class="row g-3 align-items-end">
+    <div class="col-md-5">
+      <label for="searchQuery" class="form-label nn-form-label">Search Notes</label>
+      <div class="input-group">
+        <span class="input-group-text bg-white" style="border-color: var(--nn-border);">
+          <i class="bi bi-search text-secondary"></i>
+        </span>
+        <input
+          type="text"
+          class="form-control nn-form-control border-start-0"
+          id="searchQuery"
+          name="q"
+          value="{{ search_query }}"
+          placeholder="Search by title, subject, keyword, or author..."
+        >
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-md-3">
+      <label for="subjectFilter" class="form-label nn-form-label">Subject</label>
+      <select class="form-select nn-form-select" id="subjectFilter" name="subject">
+        <option value="">All Subjects</option>
+        {% for subj in subjects %}
+          <option value="{{ subj }}" {% if subject_filter == subj %}selected{% endif %}>{{ subj }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-sm-6 col-md-2">
+      <label for="semesterFilter" class="form-label nn-form-label">Semester</label>
+      <select class="form-select nn-form-select" id="semesterFilter" name="semester">
+        <option value="">All Semesters</option>
+        {% for sem in semesters %}
+          <option value="{{ sem }}" {% if semester_filter == sem %}selected{% endif %}>{{ sem }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-2 d-flex gap-2">
+      <button type="submit" class="btn btn-nn-primary w-100">Filter</button>
+      {% if search_query or subject_filter or semester_filter %}
+        <a href="{{ url_for('browse') }}" class="btn btn-nn-outline" title="Clear filters">
+          <i class="bi bi-x-lg"></i>
+        </a>
+      {% endif %}
+    </div>
+  </form>
+</div>
+
+<!-- Notes Grid -->
+{% if notes %}
+  <div class="row g-4">
+    {% for note in notes %}
+      <div class="col-md-6 col-xl-4">
+        <div class="nn-card nn-card-hover p-4 h-100 d-flex flex-column">
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <div class="nn-pdf-badge">
+              <i class="bi bi-file-earmark-pdf-fill"></i>
+            </div>
+            <div class="min-w-0 flex-grow-1">
+              <h2 class="h6 fw-bold mb-1 text-dark">{{ note.title }}</h2>
+              <div class="d-flex flex-wrap gap-1 mt-2">
+                <span class="nn-chip nn-chip-primary">{{ note.subject }}</span>
+                <span class="nn-chip">{{ note.semester }}</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-secondary small flex-grow-1 mb-3">
+            {{ note.description if note.description else 'No description provided for this note.' }}
+          </p>
+
+          <div class="border-top pt-3 d-flex align-items-center justify-content-between gap-2">
+            <div class="small text-secondary">
+              <div class="fw-medium text-dark"><i class="bi bi-person me-1"></i>{{ note.uploader_name }}</div>
+              <div style="font-size: 0.78rem;">
+                <i class="bi bi-calendar3 me-1"></i>{{ note.uploaded_at.strftime('%b %d, %Y') if note.uploaded_at else '' }}
+              </div>
+            </div>
+            <a href="{{ url_for('download', note_id=note.id) }}" class="btn btn-nn-primary btn-sm">
+              <i class="bi bi-download me-1"></i> Download
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="nn-empty-state">
+    <div class="nn-empty-icon">
+      <i class="bi bi-search"></i>
+    </div>
+    <h2 class="h5 fw-bold mb-1">No notes found</h2>
+    <p class="text-secondary small mb-3">
+      {% if search_query or subject_filter or semester_filter %}
+        No notes match your current search or filter criteria. Try clearing your filters.
+      {% else %}
+        No notes have been shared yet. Upload the first PDF note to get started!
+      {% endif %}
+    </p>
+    {% if search_query or subject_filter or semester_filter %}
+      <a href="{{ url_for('browse') }}" class="btn btn-nn-outline btn-sm">Reset Filters</a>
+    {% else %}
+      <a href="{{ url_for('upload') if current_user_id else url_for('register') }}" class="btn btn-nn-primary btn-sm">
+        Share a Note
+      </a>
+    {% endif %}
+  </div>
+{% endif %}
+{% endmacro %}
+
+{% block workspace_content %}
+  {{ browse_body() }}
+{% endblock %}
+
+{% block content %}
+  <div class="container py-5">
+    {{ browse_body() }}
+  </div>
+{% endblock %}
